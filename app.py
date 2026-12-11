@@ -18,6 +18,10 @@ EXAMPLES = [
     "이별 장면에 어울리는 바다가 보이는 쓸쓸한 장소",
     "공포 영화를 찍을 버려진 으스스한 곳",
     "대형 장비와 세트를 넣을 수 있는 넓은 실내 공간",
+    "드론으로 넓은 자연 풍경을 찍고 싶어요",
+    "조용히 대사 녹음하기 좋은 곳",
+    "10만원 이하로 저렴하게 빌릴 수 있는 곳",
+    "저렴하게 빌릴 수 있는 촬영 장소",
     "연인이 고백하는 로맨틱한 야경 명소",
 ]
 
@@ -32,17 +36,20 @@ warmup()
 
 with st.sidebar:
     st.header("⚙️ 검색 설정")
-    store = st.radio("검색 저장소", ["pgvector", "ChromaDB", "두 저장소 비교"], index=0)
+    STORES = ["pgvector", "ChromaDB", "두 저장소 비교"]
+    qp = st.query_params
+    store = st.radio("검색 저장소", STORES, index=STORES.index(qp.get("store", "pgvector")) if qp.get("store") in STORES else 0)
     top_k = st.slider("검색 결과 수 (Top-K)", 3, 10, 5)
     st.subheader("정형 조건 필터 (PostgreSQL 컬럼)")
-    io = st.selectbox("실내/실외", ["상관없음", "실내", "실외"])
+    IO = ["상관없음", "실내", "실외"]
+    io = st.selectbox("실내/실외", IO, index=IO.index(qp.get("io")) if qp.get("io") in IO else 0)
     night = st.selectbox("야간 촬영", ["상관없음", "가능해야 함"])
-    drone = st.selectbox("드론 촬영", ["상관없음", "가능해야 함"])
+    drone = st.selectbox("드론 촬영", ["상관없음", "가능해야 함"], index=1 if qp.get("drone") == "1" else 0)
     scan = st.checkbox("3D 스캔(가상 답사) 보유 장소만")
-    use_fee = st.checkbox("시간당 대관료 상한")
-    max_fee = st.slider("최대 대관료(원/시간)", 50000, 700000, 300000, 10000, disabled=not use_fee)
-    use_crew = st.checkbox("최소 수용 인원")
-    min_crew = st.slider("필요 인원(명)", 5, 50, 20, 5, disabled=not use_crew)
+    use_fee = st.checkbox("시간당 대관료 상한", value="fee" in qp)
+    max_fee = st.slider("최대 대관료(원/시간)", 50000, 700000, int(qp.get("fee", 100000)), 10000, disabled=not use_fee)
+    use_crew = st.checkbox("최소 수용 인원", value="crew" in qp)
+    min_crew = st.slider("필요 인원(명)", 5, 50, int(qp.get("crew", 30)), 5, disabled=not use_crew)
     use_llm = st.checkbox("Gemma 답변 생성", value=True)
     st.caption(f"임베딩: `{EMBEDDING_MODEL.split('/')[-1]}` (384차원, cosine)\n\n생성 모델: `{OLLAMA_MODEL}` (Ollama)")
 
@@ -59,9 +66,14 @@ st.title("🎬 SceneFinder")
 st.markdown("##### 장면을 말로 설명하면, 어울리는 촬영 로케이션을 찾아 드립니다")
 st.caption("가상 로케이션 에이전시 '씬파인더' 보유 장소 40곳 · 장소 설명/답사메모/촬영후기 120건 (생성형 AI로 만든 가상 데이터)")
 
+# 공유 링크 지원: ?q=질문 으로 열면 바로 검색한다 (store 등 사이드바 값은 ?store=ChromaDB 처럼 지정)
+qp_q = st.query_params.get("q", "")
 ex = st.selectbox("예시 질문 (선택하면 입력창에 채워집니다)", ["직접 입력"] + EXAMPLES)
-question = st.text_area("어떤 장면을 찍고 싶으세요?", value="" if ex == "직접 입력" else ex, height=80)
+question = st.text_area("어떤 장면을 찍고 싶으세요?", value=qp_q or ("" if ex == "직접 입력" else ex), height=80)
 go = st.button("🔍 검색하고 답변 받기", type="primary")
+if qp_q and st.session_state.get("_qp_done") != qp_q:
+    st.session_state["_qp_done"] = qp_q
+    go = True
 
 
 def table(res: dict) -> pd.DataFrame:
