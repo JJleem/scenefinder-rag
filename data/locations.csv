@@ -1,0 +1,41 @@
+loc_id,name,region,category,indoor_outdoor,fee_per_hour,max_crew,parking,power,night_shoot,drone,scan_3d
+L01,을지 세운 골목 3번지,서울 중구,골목,실외,150000,15,False,False,True,False,False
+L02,성수 붉은벽돌 창고,서울 성동구,창고·공장,실내,400000,40,True,True,True,False,True
+L03,영도 해안 절벽길,부산 영도구,해안,실외,100000,20,True,False,False,True,False
+L04,북촌 은행나무 한옥,서울 종로구,한옥,실내외,500000,25,False,True,False,False,True
+L05,청계 옛 레코드가게,서울 종로구,상점,실내,200000,10,False,True,True,False,False
+L06,강릉 소나무 해변 캠핑장,강원 강릉시,해변·캠핑,실외,250000,30,True,True,True,True,False
+L07,문래 철공소 거리,서울 영등포구,골목,실외,120000,20,False,True,True,False,False
+L08,판교 유리 오피스 라운지,경기 성남시,오피스,실내,600000,35,True,True,True,False,True
+L09,군산 적산가옥 다방,전북 군산시,카페·다방,실내,180000,12,True,True,False,False,False
+L10,태백 폐광 갱도 입구,강원 태백시,폐건물,실내외,300000,25,True,False,True,True,True
+L11,연남 루프탑 정원,서울 마포구,옥상,실외,350000,20,False,True,True,False,False
+L12,을왕리 갯벌 선착장,인천 중구,해안,실외,80000,30,True,False,True,True,False
+L13,대구 근대 골목 성당,대구 중구,종교시설,실내외,450000,20,True,True,False,False,True
+L14,인천 차이나타운 계단길,인천 중구,골목,실외,100000,15,False,False,True,False,False
+L15,제주 현무암 돌담 민박,제주 제주시,숙소,실내외,300000,15,True,True,True,True,False
+L16,구로 24시 코인세탁소,서울 구로구,상점,실내,150000,8,False,True,True,False,False
+L17,양평 강변 갈대밭,경기 양평군,자연,실외,70000,40,True,False,False,True,False
+L18,용산 폐역 플랫폼,서울 용산구,철도,실외,550000,50,True,True,True,False,True
+L19,망원 반지하 원룸 세트,서울 마포구,주거,실내,200000,10,False,True,True,False,False
+L20,남해 다랭이 논길,경남 남해군,자연,실외,90000,30,True,False,False,True,False
+L21,서촌 2층 독립서점,서울 종로구,상점,실내,220000,12,False,True,False,False,False
+L22,시흥 폐염전 창고,경기 시흥시,창고·공장,실내외,200000,35,True,False,True,True,False
+L23,청담 화이트 스튜디오,서울 강남구,스튜디오,실내,700000,30,True,True,True,False,True
+L24,부산 산복도로 전망 계단,부산 동구,골목,실외,80000,15,False,False,True,True,False
+L25,전주 한지 공방,전북 전주시,공방,실내,160000,10,True,True,False,False,False
+L26,평창 설원 목장,강원 평창군,자연,실외,350000,50,True,True,False,True,False
+L27,을지로 노포 호프집,서울 중구,식당·주점,실내,250000,15,False,True,True,False,False
+L28,송도 지하주차장 B3,인천 연수구,주차장,실내,300000,40,True,True,True,False,True
+L29,안동 고택 대청마루,경북 안동시,한옥,실내외,400000,20,True,True,False,False,True
+L30,홍대 지하 라이브클럽,서울 마포구,공연장,실내,450000,30,False,True,True,False,False
+L31,광명 폐공장 크레인동,경기 광명시,창고·공장,실내,380000,45,True,True,True,False,True
+L32,통영 어시장 새벽 부두,경남 통영시,시장,실외,120000,20,True,False,True,True,False
+L33,후암동 언덕 빌라 옥상,서울 용산구,옥상,실외,180000,12,False,False,True,False,False
+L34,세종 미래형 도서관 열람실,세종 세종시,공공시설,실내,500000,25,True,True,False,False,True
+L35,춘천 호숫가 폐놀이공원,강원 춘천시,폐건물,실외,280000,35,True,False,True,True,False
+L36,목포 근대 은행 건물,전남 목포시,근대건축,실내,420000,25,True,True,False,False,True
+L37,가평 숲속 통나무 카페,경기 가평군,카페·다방,실내외,260000,18,True,True,True,False,False
+L38,신림 고시원 복도 세트,서울 관악구,주거,실내,150000,8,False,True,True,False,False
+L39,동해 기찻길 옆 간이역,강원 동해시,철도,실외,200000,25,True,False,True,True,False
+L40,여의도 한강 다리 아래 둔치,서울 영등포구,자연,실외,130000,40,True,False,True,False,False
